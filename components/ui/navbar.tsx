@@ -40,7 +40,7 @@ export default function Navbar() {
   </nav>
 
   {/* BOTTOM */}
-  <div className="hidden md:flex flex-col gap-3">
+  <div className="border-t-2 py-2 hidden md:flex flex-col gap-3">
 
     <ThemeToggle />
 
@@ -63,7 +63,7 @@ export default function Navbar() {
             x↗
         </a>
   </div>
-
+    <span className="font-mono text-sm text-muted-foreground">© 2026 @im-lunar</span> 
 </div>
 
 </aside>
