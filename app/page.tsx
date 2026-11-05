@@ -1,9 +1,57 @@
+import AnimatedBio from "@/components/ui/animated-bio";
+import BlogList from "@/components/ui/blog-list";
+import ProjectList from "@/components/ui/project-list";
+import { getAllBlogs, getAllProjects } from "@/lib/content/reader";
 import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+export default async function Home() {
+
+  const blogs = await getAllBlogs();
+  const projects = await getAllProjects();
+
   return (
-    <div>
-      Work in Progress...
+    <div className="max-w-3xl px-12 py-10 flex flex-col">
+      {/* ─── Bio Section ────────────────────────────── */}
+      <section>
+        <h1 className="text-2xl font-bold font-mono text-foreground mb-2">
+          Bhushan Singh Tomar
+        </h1>
+        <AnimatedBio />
+      </section>
+
+      {/* ─── Projects Section ───────────────────────────────  */}
+       <section className="flex flex-col gap-4">
+        <div className="flex items-center justify-between border-b border-border pb-2">
+          <h2 className="text-lg font-mono font-semibold tracking-normal text-foreground">
+            Projects
+          </h2>
+          <Link
+            href="/projects"
+            className="text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
+          >
+            all projects→
+          </Link>
+        </div>
+        <ProjectList projects={projects} />
+      </section>
+
+      {/* ─── Blogs Section ───────────────────────────────  */}
+      <section className="flex flex-col gap-4 mt-10">
+        <div className="flex items-center justify-between border-b border-border pb-2">
+          <h2 className="text-lg font-mono font-semibold tracking-normal text-foreground">
+            Writing
+          </h2>
+          <Link
+            href="/blogs"
+            className="text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
+          >
+            all blogs→
+          </Link>
+        </div>
+        <BlogList blogs={blogs} />
+      </section>
+
     </div>
   );
 }

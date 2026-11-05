@@ -26,6 +26,8 @@ function calculateReadingTime(text: string): string {
 // ─── BLOGS READER ────────────────────────────────────────────────────────────
 
 export async function getAllBlogs(): Promise<Blog[]> {
+    "use cache";
+
     try {
         const files = await fs.readdir(CONTENT_PATHS.blogs)
         const mdFiles = files.filter((f) => f.endsWith(".md") || f.endsWith(".mdx"))
@@ -65,7 +67,7 @@ export async function getBlogBySlug(slug: string): Promise<Blog | null> {
 // ─── PROJECTS READER ─────────────────────────────────────────────────────────
 
 export async function getAllProjects(): Promise<Project[]> {
-
+  "use cache";
   try {
     const files = await fs.readdir(CONTENT_PATHS.projects)
     const mdFiles = files.filter((f) => f.endsWith(".md") || f.endsWith(".mdx"))
