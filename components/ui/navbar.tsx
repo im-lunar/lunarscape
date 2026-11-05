@@ -16,6 +16,7 @@ export default function Navbar() {
     <Image 
         src="/avatar.jpg"
         alt="Lunar"
+        priority
         width={64}
         height={64}
         className="rounded-full md:w-16 md:h-16 object-cover"

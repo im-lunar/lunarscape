@@ -10,12 +10,12 @@ const baseSchema = z.object({
 
 export const BlogSchema = baseSchema.extend({
   author: z.string().default("Bhushan Singh"),
-  cover: z.string().optional(),
+  cover: z.string().nullish(),
 });
 
 export const ProjectSchema = baseSchema.extend({
   techStack: z.array(z.string()).default([]),
-  githubUrl: z.url().optional(),
-  liveUrl: z.url().optional(),
-  cover: z.string().optional(),
+  githubUrl: z.url().nullish(),
+  liveUrl: z.url().nullish(),
+  cover: z.string().nullish(),
 });

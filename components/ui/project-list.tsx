@@ -23,12 +23,14 @@ export default function ProjectList({ projects }: ProjectListProps) {
                     className="py-4 flex flex-col gap-2 transition-colors"
                 >
                     <div className="flex items-baseline justify-between gap-4">
-                        <Link 
-                            href={`/projects/${project.slug}`}
-                            className="font-mono text-base font-medium text-foreground group-hover:text-mauve transition-colors"
+                        <a
+                            href={project.liveUrl || project.githubUrl || "#"}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-mono text-base font-semibold text-foreground hover:text-mauve transition-colors inline-flex items-center gap-1"
                         >
                             {project.title}
-                        </Link>
+                        </a>
 
                         <div className="flex items-center gap-3 text-xs font-mono text-muted-foreground">
                             {project.githubUrl && (

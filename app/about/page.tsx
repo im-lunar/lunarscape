@@ -32,7 +32,7 @@ export default function AboutPage() {
           </h2>
 
           <p className="text-md">
-            I work with TypeScript, MERN
+            I work with TypeScript, MERN,
             Next.js, Python and C++.
             I'm particularly interested in backend
             engineering, system design, and software architecture.

@@ -53,11 +53,16 @@ export default async function ProjectsPage() {
               <div className="flex-1 flex flex-col justify-between w-full h-full gap-3">
                 <div>
                   <div className="flex items-baseline justify-between gap-4">
-                    <Link href={`/projects/${project.slug}`}>
-                      <h2 className="text-xl font-semibold text-foreground group-hover:text-mauve transition-colors">
+                    <a
+                      href={project.liveUrl || project.githubUrl || "#"}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/title inline-flex items-center gap-1.5"
+                    >
+                      <h2 className="text-xl font-semibold text-foreground group-hover/title:text-mauve transition-colors">
                         {project.title}
                       </h2>
-                    </Link>
+                    </a>
 
                     {/* External Links */}
                     <div className="flex items-center gap-3 text-xs text-muted-foreground">
@@ -68,7 +73,7 @@ export default async function ProjectsPage() {
                           rel="noopener noreferrer"
                           className="hover:text-foreground transition-colors underline underline-offset-4"
                         >
-                          github ↗
+                          github↗
                         </a>
                       )}
                       {project.liveUrl && (
@@ -78,7 +83,7 @@ export default async function ProjectsPage() {
                           rel="noopener noreferrer"
                           className="hover:text-foreground transition-colors underline underline-offset-4"
                         >
-                          live ↗
+                          live↗
                         </a>
                       )}
                     </div>

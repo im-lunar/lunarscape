@@ -1,41 +1,61 @@
-"use client"
+"use client";
 
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
-export default function AnimatedBio() {
-    const text = "Full stack developer building thoughtful software and technical systems. Obsessed with clean architecture, fast interfaces, and developer tooling.";
-    
-    const [displayedText, setDisplayedText] = useState("")
+interface AnimatedBioProps {
+  bio: string;
+  status?: string;
+}
 
-    useEffect(() => {
-        let index = 0;
-        const interval = setInterval(() => {
-            if (index < text.length) {
-                setDisplayedText(text.slice(0, index+1));
-                index++;
-            } else {
-                clearInterval(interval);
-            }
+export default function AnimatedBio({ bio, status }: AnimatedBioProps) {
+  const [displayedBio, setDisplayedBio] = useState("");
+  const [isDone, setIsDone] = useState(false);
 
-            return () => clearInterval(interval);
-        }, 18) //18ms per character
-    }, [text]);
+  useEffect(() => {
+    let index = 0;
+    setDisplayedBio("");
+    setIsDone(false);
 
-    return (
-        <div className="font-mono text-muted-foreground leading-relaxed flex flex-col gap-4">
-            <p>
-                {displayedText}
-                <motion.span 
-                    animate={{ opacity: [1, 0] }}
-                    transition={{ repeat: Infinity, duration: 0.8 }}
-                    className="text-base leading-8 inline-block w-2 h-4 bg-mauve ml-1 translate-y-0.5"
-                />
-            </p>
+    const interval = setInterval(() => {
+      if (index < bio.length) {
+        setDisplayedBio(bio.slice(0, index + 1));
+        index++;
+      } else {
+        setIsDone(true); // Marks typing as complete
+        clearInterval(interval);
+      }
+    }, 14);
 
-            <p className="mb-8">
-                Currently exploring DevOps, Artificial Intelligence and Distributed Systems.
-            </p>
-        </div>
-    )
+    return () => clearInterval(interval);
+  }, [bio]);
+
+  return (
+    <div className="text-base font-mono text-muted-foreground leading-8 flex flex-col gap-4">
+
+      <p>
+        <span>{displayedBio}</span>
+        <motion.span
+          animate={{ opacity: [1, 0] }}
+          transition={{ repeat: Infinity, duration: 0.8, ease: "linear" }}
+          className="inline-block w-2 h-4.5 bg-mauve ml-1 translate-y-0.5 align-middle"
+        />
+      </p>
+
+      {status && isDone && (
+        <motion.p
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          className="text-foreground/80"
+        >
+          Currently{" "}
+          {status.toLowerCase().startsWith("exploring") ||
+          status.toLowerCase().startsWith("learning")
+            ? status
+            : `exploring ${status}`}
+        </motion.p>
+      )}
+    </div>
+  );
 }

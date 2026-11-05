@@ -102,3 +102,32 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
   const all = await getAllProjects()
   return all.find((p) => p.slug === slug) ?? null
 }
+
+
+//  ─── BIO READER ─────────────────────────────────────────────────────────
+export interface BioData {
+  name: string;
+  status: string;
+  bio: string;
+}
+
+export async function getBio(): Promise<BioData> {
+  "use cache";
+  try {
+    const filePath = path.join(process.cwd(), "content/bio.md");
+    const fileContent = await fs.readFile(filePath, "utf-8");
+    const { data, content } = matter(fileContent);
+
+    return {
+      name: data.name || "Bhushan Singh Tomar",
+      status: data.status || "",
+      bio: content.trim(),
+    };
+  } catch (error) {
+    return {
+      name: "Bhushan Singh Tomar",
+      status: "Exploring modern web systems.",
+      bio: "Full stack developer building thoughtful software.",
+    };
+  }
+}
