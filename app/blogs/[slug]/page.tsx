@@ -46,7 +46,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     const htmlContent = await markdownToHtml(blog.content);
 
     return (
-        <main className="mx-12 max-w-3xl px-6 py-16 font-mono">
+        <main className="max-w-3xl px-0 py-10 md:py-20 font-mono">
             <Link
                 href="/blogs"
                 className="text-xs text-muted-foreground hover:text-foreground transition-colors mb-8 inline-block"

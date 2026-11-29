@@ -11,7 +11,7 @@ export default async function ProjectsPage() {
   const projects = await getAllProjects();
 
   return (
-    <main className="mx-12 max-w-4xl px-6 py-20 font-mono">
+    <main className="max-w-4xl px-0 py-10 md:py-20 font-mono">
       <header className="mb-12">
         <h1 className="text-3xl font-bold tracking-tight text-foreground">
           Projects

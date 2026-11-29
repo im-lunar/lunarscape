@@ -14,10 +14,10 @@ export default async function Home() {
   const bioData = await getBio();
 
   return (
-    <div className="max-w-3xl px-12 py-10 flex flex-col">
+    <div className="max-w-3xl px-0 py-10 flex flex-col">
       {/* ─── Bio Section ────────────────────────────── */}
       <section>
-        <h1 className="text-2xl font-bold font-mono text-foreground mb-2" style={{ color: "var(--cat-green)" }}>
+        <h1 className="text-xl md:text-2xl font-bold font-mono text-foreground mb-2" style={{ color: "var(--cat-green)" }}>
           {bioData.name}
         </h1>
         <AnimatedBio bio={bioData.bio} status={bioData.status} />

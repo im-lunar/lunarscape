@@ -10,7 +10,7 @@ export default async function BlogsPage() {
   const blogs = await getAllBlogs();
 
   return (
-    <main className="mx-12 max-w-4xl px-6 py-20">
+    <main className="max-w-4xl px-0 py-10 md:py-20">
       <header className="mb-12 font-mono">
 
         <h1 className="text-3xl font-bold tracking-tight">

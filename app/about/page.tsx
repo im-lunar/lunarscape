@@ -5,7 +5,7 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="mx-12 max-w-3xl px-6 py-20 font-mono">
+    <main className="max-w-3xl px-0 py-10 md:py-20 font-mono">
       <header className="mb-12">
 
         <h1 className="text-2xl font-bold tracking-tight">

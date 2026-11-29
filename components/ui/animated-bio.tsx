@@ -31,7 +31,7 @@ export default function AnimatedBio({ bio, status }: AnimatedBioProps) {
   }, [bio]);
 
   return (
-    <div className="text-base font-mono text-muted-foreground leading-8 flex flex-col gap-4">
+    <div className="text-sm font-mono text-muted-foreground leading-relaxed flex flex-col gap-3">
 
       <p>
         <span>{displayedBio}</span>
