@@ -31,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1 min-w-0 px-4 md:px-12">
           {children}
         </main>
+        <Analytics />
       </body>
     </html>
   );
